@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MENGIRIM PESAN OTOMATIS</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background-image: url('https://files.catbox.moe/8thfdp.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            position: relative; /* Untuk positioning absolute */
+        }
+        .role-selector {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background-color: rgba(255, 255, 255, 0.9); /* Semi-transparan untuk kontras */
+            padding: 10px;
+            border-radius: 5px;
+            box-shadow: 0 0 5px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        .role-selector label {
+            font-weight: bold;
+            margin-bottom: 5px;
+            display: block;
+        }
+        .role-selector select {
+            padding: 5px;
+            border: 1px solid #ccc;
+            border-radius: 3px;
+            margin-bottom: 10px;
+            width: 100%;
+        }
+        .role-selector .creator-link {
+            font-size: 12px;
+            color: #007bff;
+            text-decoration: none;
+        }
+        .role-selector .creator-link:hover {
+            text-decoration: underline;
+        }
+        .container {
+            background-color: rgba(255, 255, 255, 0.95); /* Semi-transparan untuk kontras dengan background gambar */
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            width: 90%;
+            max-width: 400px;
+            margin-bottom: 20px; /* Ruang untuk footer */
+        }
+        h1 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        input, textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 16px; /* Untuk keyboard HP */
+        }
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: #25d366;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #128c7e;
+        }
+        footer {
+            text-align: center;
+            font-size: 12px;
+            color: #fff; /* Putih untuk kontras dengan background */
+            margin-top: 10px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5); /* Shadow untuk readability */
+        }
+    </style>
+</head>
+<body>
+    <div class="role-selector">
+        <label for="role">Role Pilihan:</label>
+        <select id="role">
+            <option value="">Pilih Role</option>
+            <option value="dibaqah">Dibaqah</option>
+            <option value="role2">Role 2</option>
+            <option value="role3">Role 3</option>
+            <!-- Tambahkan opsi role lainnya sesuai kebutuhan -->
+        </select>
+        <a href="whatsapp://send?phone=+6285800114299" class="creator-link">Chat Pembuat WhatsApp +6285800114299</a>
+    </div>
+
+    <div class="container">
+        <h1>PESAN OTOMATIS</h1>
+        <form id="whatsappForm">
+            <div class="form-group">
+                <label for="phone">Masukan No WhatsApp +62</label>
+                <input type="text" id="phone" placeholder="8xxxxxxxxx" required>
+            </div>
+            <div class="form-group">
+                <label for="message">Pesan</label>
+                <textarea id="message" placeholder="Ketik pesan Anda di sini..." required></textarea>
+            </div>
+            <button type="submit">Kirim</button>
+        </form>
+    </div>
+
+    <footer>
+        © 6285800114299
+    </footer>
+
+    <script>
+        // Objek untuk template pesan berdasarkan role
+        const messageTemplates = {
+            dibaqah: "Assalamualaikum, ini pesan dari Dibaqah. [Pesan khusus]",
+            role2: "Halo, ini pesan dari Role 2. [Pesan khusus]",
+            role3: "Selamat pagi, ini pesan dari Role 3. [Pesan khusus]"
+            // Tambahkan template lainnya
+        };
+
+        // Event listener untuk dropdown role
+        document.getElementById('role').addEventListener('change', function() {
+            const selectedRole = this.value;
+            const messageTextarea = document.getElementById('message');
+            
+            if (selectedRole && messageTemplates[selectedRole]) {
+                messageTextarea.value = messageTemplates[selectedRole];
+            } else {
+                messageTextarea.value = ""; // Kosongkan jika tidak ada pilihan
+            }
+        });
+
+        // Event listener untuk form submit
+        document.getElementById('whatsappForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+            const phone = document.getElementById('phone').value.trim();
+            const message = encodeURIComponent(document.getElementById('message').value.trim());
+            
+            // Pastikan nomor dimulai dengan +62 jika belum
+            let formattedPhone = phone;
+            if (!formattedPhone.startsWith('+62')) {
+                formattedPhone = '+62' + formattedPhone.replace(/^0/, ''); // Hapus 0 di depan jika ada
+            }
+            
+            // Buat URL WhatsApp
+            const whatsappUrl = `whatsapp://send?phone=${formattedPhone}&text=${message}`;
+            
+            // Buka URL (akan membuka aplikasi WhatsApp jika terinstall)
+            window.location.href = whatsappUrl;
+        });
+    </script>
+</body>
+</html>
